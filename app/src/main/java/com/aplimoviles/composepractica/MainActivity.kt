@@ -5,6 +5,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,9 +16,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -29,7 +33,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             ComposePracticaTheme {
-                Greeting(
+                Tareas(
                     modifier = Modifier
                 )
             }
@@ -38,7 +42,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun Greeting(modifier: Modifier = Modifier) {
+fun Articulo(modifier: Modifier = Modifier) {
     val image = painterResource(R.drawable.cilantro)
     Column {
         Image(
@@ -67,8 +71,67 @@ fun Greeting(modifier: Modifier = Modifier) {
 
 @Preview(showBackground = true)
 @Composable
-fun GreetingPreview() {
+fun ArticuloPreview() {
     ComposePracticaTheme {
-        Greeting()
+        Articulo()
+    }
+}
+
+@Composable
+fun Tareas(modifier: Modifier = Modifier) {
+    val image = painterResource(R.drawable.task_completed)
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Image(
+            painter = image,
+            contentDescription = "Tareas completadas",
+            modifier = Modifier,
+            contentScale = ContentScale.Inside
+        )
+        Text(
+            text = "All tasks completed",
+            modifier = Modifier.padding(top = 24.dp, bottom = 8.dp),
+            fontWeight = FontWeight.Bold
+        )
+        Text(
+            text = "Nice work!",
+            fontSize = 16.sp
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun TareasPreview() {
+    ComposePracticaTheme {
+        Tareas()
+    }
+}
+
+@Composable
+fun Cuadrante(modifier: Modifier = Modifier, titulo: String, contenido: String) {
+    Box(contentAlignment = Alignment.Center, modifier = modifier.padding(16.dp)) {
+        Column() {
+            Text(
+                text = titulo,
+                fontWeight = FontWeight.Bold,
+                modifier = modifier.padding(bottom = 16.dp)
+            )
+            Text(
+                text = contenido,
+                modifier = modifier
+            )
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun CuadrantePreview() {
+    ComposePracticaTheme {
+        Cuadrante()
     }
 }
