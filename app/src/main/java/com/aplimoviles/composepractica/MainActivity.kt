@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,12 +13,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -33,9 +34,11 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             ComposePracticaTheme {
-                Tareas(
-                    modifier = Modifier
-                )
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    Tareas(
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
             }
         }
     }
@@ -112,17 +115,29 @@ fun TareasPreview() {
 }
 
 @Composable
-fun Cuadrante(modifier: Modifier = Modifier, titulo: String, contenido: String) {
-    Box(contentAlignment = Alignment.Center, modifier = modifier.padding(16.dp)) {
-        Column() {
+fun Cuadrante(
+    modifier: Modifier = Modifier,
+    titulo: String,
+    contenido: String,
+    colorCuadrante: Color
+) {
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier
+            .fillMaxSize()
+            .background(colorCuadrante),
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
             Text(
                 text = titulo,
                 fontWeight = FontWeight.Bold,
-                modifier = modifier.padding(bottom = 16.dp)
+                modifier = modifier.padding(bottom = 16.dp),
+                textAlign = TextAlign.Center
             )
             Text(
                 text = contenido,
-                modifier = modifier
+                modifier = modifier,
+                textAlign = TextAlign.Justify
             )
         }
     }
@@ -132,6 +147,35 @@ fun Cuadrante(modifier: Modifier = Modifier, titulo: String, contenido: String) 
 @Composable
 fun CuadrantePreview() {
     ComposePracticaTheme {
-        Cuadrante()
+        Column(modifier = Modifier.fillMaxSize()) {
+            Row(Modifier.weight(1f)) {
+                Cuadrante(
+                    modifier = Modifier,
+                    titulo = "Prueba1",
+                    contenido = "Esto es una prueba1",
+                    Color(0xFFEADDFF)
+                )
+                Cuadrante(
+                    modifier = Modifier,
+                    titulo = "Prueba2",
+                    contenido = "Esto es una prueba2",
+                    Color(0xFFD0BCFF)
+                )
+            }
+            Row(Modifier.weight(1f)) {
+                Cuadrante(
+                    modifier = Modifier,
+                    titulo = "Prueba3",
+                    contenido = "Esto es una prueba3",
+                    Color(0xFFB69DF8)
+                )
+                Cuadrante(
+                    modifier = Modifier,
+                    titulo = "Prueba4",
+                    contenido = "Esto es una prueba4",
+                    Color(0xFFF6EDFF)
+                )
+            }
+        }
     }
 }
